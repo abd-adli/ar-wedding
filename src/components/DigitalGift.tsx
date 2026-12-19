@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const FONT_DISPLAY = "var(--font-cinzel), serif";
-const FONT_SERIF   = "var(--font-cormorant), serif";
+const FONT_SERIF = "var(--font-cormorant), serif";
 
 interface BankAccount {
   id: string;
@@ -39,7 +39,7 @@ const BANK_ACCOUNTS: BankAccount[] = [
     id: 'mandiri',
     bankName: 'Bank Mandiri',
     bankBadge: 'MANDIRI',
-    accountNumber: '1670010244571',
+    accountNumber: '1670012171541',
     accountHolder: 'Abdul Qodir Adli',
     colorAccent: 'rgba(234, 179, 8, 0.4)',
     badgeBg: 'bg-amber-600/30 text-amber-300 border-amber-400/40',
@@ -165,11 +165,10 @@ export default function DigitalGift() {
                 <button
                   type="button"
                   onClick={() => handleCopy(bank.id, bank.accountNumber)}
-                  className={`w-full py-2.5 px-4 rounded-xl text-xs tracking-[0.2em] uppercase font-semibold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-md ${
-                    isCopied
+                  className={`w-full py-2.5 px-4 rounded-xl text-xs tracking-[0.2em] uppercase font-semibold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-md ${isCopied
                       ? 'bg-emerald-600/80 text-emerald-100 border border-emerald-400'
                       : 'bg-amber-600/20 hover:bg-amber-600/35 text-amber-300 border border-amber-500/40 hover:border-amber-400'
-                  }`}
+                    }`}
                   style={{ fontFamily: FONT_SERIF }}
                 >
                   <AnimatePresence mode="wait">
