@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createClient } from '@supabase/supabase-js';
+import { parseGuestName } from '@/lib/guestName';
 
 // ─── 1. Initialize Supabase Client ────────────────────────────────────────────
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
@@ -109,8 +110,9 @@ export default function Guestbook() {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const guestParam = params.get('to') ?? params.get('guest');
-      if (guestParam) {
-        setName(decodeURIComponent(guestParam));
+      const parsedGuestName = parseGuestName(guestParam, '');
+      if (parsedGuestName) {
+        setName(parsedGuestName);
       }
     }
 
@@ -520,7 +522,7 @@ export default function Guestbook() {
           </span>
         </div>
 
-        <div className="flex flex-col gap-3 max-h-[500px] overflow-y-auto pr-1">
+        <div className="flex flex-col gap-3 max-h-[500px] overflow-y-auto overscroll-y-auto touch-pan-y pr-1">
           {loading && messages.length === 0 ? (
             <div className="flex justify-center items-center py-10">
               <div className="w-6 h-6 border-2 border-amber-500/30 border-t-amber-400 rounded-full animate-spin" />
@@ -538,33 +540,39 @@ export default function Guestbook() {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, delay: idx * 0.03 }}
-                className="p-4 rounded-xl border flex flex-col gap-2 relative overflow-hidden transform-gpu"
+                className="p-4 rounded-xl border flex flex-col gap-2 relative h-auto shrink-0 transform-gpu"
                 style={{ willChange: 'transform, opacity', ...GLASS_INNER }}
               >
-                <div className="flex items-center justify-between gap-2 border-b border-amber-500/10 pb-2">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <div className="w-7 h-7 rounded-full bg-gradient-to-br from-amber-600/40 to-amber-950/60 border border-amber-500/30 flex items-center justify-center text-amber-300 text-xs font-semibold">
-                      {item.guest_name ? item.guest_name.charAt(0).toUpperCase() : 'G'}
-                    </div>
-                    <span className="text-sm font-semibold text-amber-200 tracking-wide" style={{ fontFamily: FONT_DISPLAY }}>
+                <div className="flex items-start gap-3 flex-nowrap border-b border-amber-500/10 pb-2">
+                  <div className="w-7 h-7 rounded-full shrink-0 bg-gradient-to-br from-amber-600/40 to-amber-950/60 border border-amber-500/30 flex items-center justify-center text-amber-300 text-xs font-semibold">
+                    {item.guest_name ? item.guest_name.charAt(0).toUpperCase() : 'G'}
+                  </div>
+                  <div className="min-w-0 flex-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span
+                      className="min-w-0 max-w-full break-words text-sm font-semibold text-amber-200 tracking-wide"
+                      style={{ fontFamily: FONT_DISPLAY }}
+                    >
                       {item.guest_name}
                     </span>
                     {item.attendance === 'hadir' ? (
-                      <span className="text-[10px] text-emerald-400 bg-emerald-900/20 border border-emerald-500/20 rounded-full px-2 py-0.5">
+                      <span className="text-[10px] text-emerald-400 bg-emerald-900/20 border border-emerald-500/20 rounded-full px-2 py-0.5 whitespace-nowrap shrink-0">
                         ✓ Hadir {item.pax && item.pax > 1 ? `×${item.pax}` : ''}
                       </span>
                     ) : item.attendance === 'tidak_hadir' ? (
-                      <span className="text-[10px] text-rose-400 bg-rose-900/20 border border-rose-500/20 rounded-full px-2 py-0.5">
+                      <span className="text-[10px] text-rose-400 bg-rose-900/20 border border-rose-500/20 rounded-full px-2 py-0.5 whitespace-nowrap shrink-0">
                         ✗ Tidak Hadir
                       </span>
                     ) : null}
                   </div>
-                  <span className="text-[11px] text-amber-500/60 shrink-0 font-light" style={{ fontFamily: FONT_SANS }}>
+                  <span className="text-[11px] text-amber-500/60 whitespace-nowrap shrink-0 font-light" style={{ fontFamily: FONT_SANS }}>
                     {formatRelativeTime(item.created_at)}
                   </span>
                 </div>
 
-                <p className="text-sm text-slate-200/90 leading-relaxed font-light italic pl-1" style={{ fontFamily: FONT_SERIF }}>
+                <p
+                  className="text-sm text-slate-200/90 leading-relaxed font-light italic pl-1 whitespace-pre-wrap break-words"
+                  style={{ fontFamily: FONT_SERIF }}
+                >
                   &ldquo;{item.message}&rdquo;
                 </p>
               </motion.div>
