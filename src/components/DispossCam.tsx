@@ -9,6 +9,7 @@ import {
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '@/lib/supabase';
+import { parseGuestName } from '@/lib/guestName';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -222,7 +223,7 @@ export default function DispossCam() {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const to = params.get('to') || params.get('guest');
-      guestNameRef.current = to ? decodeURIComponent(to.replace(/\+/g, ' ')).trim() || 'Tamu' : 'Tamu';
+      guestNameRef.current = parseGuestName(to, 'Tamu');
     }
   }, []);
 

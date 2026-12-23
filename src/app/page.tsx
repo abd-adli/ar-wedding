@@ -6,6 +6,7 @@ import Image from 'next/image';
 import dynamic from 'next/dynamic';
 
 import FloatingMusicButton from '@/components/FloatingMusicButton';
+import { parseGuestName } from '@/lib/guestName';
 
 // ─── Dynamic imports for heavy below-the-fold components ──────────────────────
 const MempelaiSection = dynamic(() => import('@/components/MempelaiSection'), {
@@ -62,18 +63,7 @@ function OrnamentDivider() {
   );
 }
 
-// ─── Guest Name Parser & Reader ───────────────────────────────────────────────
-function parseGuestName(raw: string | null | undefined): string {
-  if (!raw) return 'Tamu Undangan';
-  try {
-    const normalized = raw.replace(/\+/g, ' ').trim();
-    const decoded = decodeURIComponent(normalized).trim();
-    return decoded || 'Tamu Undangan';
-  } catch {
-    return raw.replace(/\+/g, ' ').trim() || 'Tamu Undangan';
-  }
-}
-
+// ─── Guest Name Reader ────────────────────────────────────────────────────────
 function GuestNameReader({ onName }: { onName: (name: string) => void }) {
   const searchParams = useSearchParams();
   useEffect(() => {
