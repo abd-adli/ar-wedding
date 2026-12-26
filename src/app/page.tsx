@@ -6,6 +6,7 @@ import Image from 'next/image';
 import dynamic from 'next/dynamic';
 
 import FloatingMusicButton from '@/components/FloatingMusicButton';
+import ClosingSection from '@/components/ClosingSection';
 import { parseGuestName } from '@/lib/guestName';
 
 // ─── Dynamic imports for heavy below-the-fold components ──────────────────────
@@ -779,6 +780,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Penutup / Closing */}
+      <ClosingSection />
+
       {/* Footer */}
       <footer
         className="w-full flex flex-col items-center gap-4 py-16 px-4 border-t border-amber-500/10 text-center"
@@ -802,7 +806,7 @@ export default function Home() {
             className="text-[10px] text-slate-500 mt-1 tracking-[0.22em]"
             style={{ fontFamily: FONT_SERIF }}
           >
-            16 · I · MMXXVII
+            XVI · I · MMXXVII
           </p>
         </div>
         <p className="text-xs text-slate-600" style={{ fontFamily: FONT_SERIF }}>

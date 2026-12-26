@@ -53,7 +53,7 @@ export default function MempelaiSection() {
         </p>
         <p className="text-xs sm:text-sm text-slate-400 font-serif leading-relaxed mt-2 px-2 max-w-lg">
           Dengan memohon rahmat dan ridho Allah Swt, kami bermaksud mengundang
-          Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+          Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan anak kami:
         </p>
       </motion.div>
 
